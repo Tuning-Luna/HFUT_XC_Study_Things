@@ -41,7 +41,12 @@
 |  思政教材  |  2023 版教材六门 · 形势与政策   |
 | 题库及答案 |  题库（形策 / 思法 / 劳动 / 国安） |
 
+
+作者也对超星学习通中的部分题库进行解析，整理好的文件在：https://github.com/Tuning-Luna/chaoxing-quiz-html-parser-files
+
 </details>
+
+
 
 
 ## 大一
