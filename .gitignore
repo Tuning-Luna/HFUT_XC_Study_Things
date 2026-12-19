@@ -6,7 +6,8 @@
 
 # IDE / 编辑器
 .idea/
-.vscode/
+.vscode/*
+!.vscode/settings.json
 __pycache__/
 *.pyc
 *.kdev4
