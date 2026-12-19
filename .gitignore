@@ -1,5 +1,6 @@
 # Agent runtime data
 .omo/
+.workbuddy-ai/
 /.tmp.driveupload
 /.zcode/
 

@@ -8,6 +8,11 @@ repo_url: https://github.com/Tuning-Luna/HFUT_XC_Study_Things
 repo_name: Tuning-Luna/HFUT_XC_Study_Things
 edit_uri: ""
 
+extra_css:
+  - assets/stylesheets/course.css
+extra_javascript:
+  - assets/javascripts/course.js
+
 theme:
   name: material
   language: zh

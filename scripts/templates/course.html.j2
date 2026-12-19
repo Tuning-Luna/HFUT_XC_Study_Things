@@ -1,0 +1,67 @@
+{% macro render_files(files) %}
+<div class="cf-files">
+{% for file in files %}
+  {% set badge = file.name | file_badge %}
+  <a class="cf-file" href="{{ file.url }}" target="_blank" rel="noopener" title="{{ file.name }}" data-cf-file data-cf-keywords="{{ file.rel_path | lower }}">
+    <span class="cf-badge cf-badge--{{ badge.kind }}">{{ badge.label }}</span>
+    <span class="cf-file-name">{{ file.name }}</span>
+    <span class="cf-file-size">{{ file.size | human_size }}</span>
+  </a>
+{% endfor %}
+</div>
+{% endmacro %}
+
+{% macro render_dir(node) %}
+{% if node.files %}
+{{ render_files(node.files) }}
+{% endif %}
+{% for child in node.dirs %}
+<details class="cf-subfolder" data-cf-folder>
+  <summary>
+    <span class="cf-folder-name">{{ child.name }}</span>
+    <span class="cf-folder-meta">{{ child.file_count }} 个文件 · {{ child.total_size | human_size }}</span>
+  </summary>
+  <div class="cf-subfolder-body">
+    {{ render_dir(child) }}
+  </div>
+</details>
+{% endfor %}
+{% endmacro %}
+
+## 文件列表
+
+<div class="cf" data-course-files>
+  <div class="cf-toolbar">
+    <div class="cf-stats">共 <strong>{{ course.file_count }}</strong> 个文件 · <strong>{{ course.dir_count }}</strong> 个文件夹 · 约 {{ course.total_size | human_size }}</div>
+    <div class="cf-actions">
+      <label class="cf-search">
+        <input class="cf-search-input" type="search" placeholder="筛选当前课程文件…" aria-label="筛选当前课程文件" autocomplete="off" data-cf-search>
+      </label>
+      <button class="cf-btn" type="button" data-cf-toggle="open">展开全部</button>
+      <button class="cf-btn" type="button" data-cf-toggle="close">折叠全部</button>
+    </div>
+  </div>
+  <p class="cf-result" data-cf-result hidden></p>
+{% if course.files %}
+  <details class="cf-folder" open data-cf-folder>
+    <summary>
+      <span class="cf-folder-name">根目录文件</span>
+      <span class="cf-folder-meta">{{ course.files | length }} 个文件</span>
+    </summary>
+    <div class="cf-folder-body">
+      {{ render_files(course.files) }}
+    </div>
+  </details>
+{% endif %}
+{% for folder in course.dirs %}
+  <details class="cf-folder" open data-cf-folder>
+    <summary>
+      <span class="cf-folder-name">{{ folder.name }}</span>
+      <span class="cf-folder-meta">{{ folder.file_count }} 个文件 · {{ folder.total_size | human_size }}</span>
+    </summary>
+    <div class="cf-folder-body">
+      {{ render_dir(folder) }}
+    </div>
+  </details>
+{% endfor %}
+</div>
