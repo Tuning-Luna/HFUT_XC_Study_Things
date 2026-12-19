@@ -1,13 +1,8 @@
 {
   "files.exclude": {
-    ".github": true,
     ".obsidian": true,
-    ".vscode": true,
     ".workbuddy-ai": true,
     ".zcode": true,
-    "assets": true,
-    "scripts": true,
-    "test-gh-pages": true,
     "docs": true,
     "site": true,
     "**/__pycache__": true
