@@ -48,12 +48,9 @@ theme:
     - header.autohide           # 向下滚动时自动隐藏顶栏
     - search.suggest            # 搜索输入时提供补全建议
     - search.highlight          # 搜索结果点击后高亮关键词
-    - content.code.copy         # 为首页 git clone 命令提供一键复制按钮
 
 markdown_extensions:
   - admonition                  # 支持 !!! warning 免责声明提示框
-  - pymdownx.details            # 支持 ??? 可折叠提示框
-  - tables                      # 支持首页独立课程项目表格
   - attr_list                   # 支持首页 .grid .cards 卡片网格布局
   - md_in_html                  # 支持在 HTML 容器内解析 Markdown
   - toc:
