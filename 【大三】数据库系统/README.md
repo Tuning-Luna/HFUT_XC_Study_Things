@@ -14,7 +14,7 @@
 
 1-4人一组。基本都是前后端+数据库项目
 
-已开源：https://github.com/Tuning-Luna/question-bank-management-system
+已开源：<https://github.com/Tuning-Luna/question-bank-management-system>
 
 ## 期末
 

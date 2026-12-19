@@ -9,7 +9,7 @@
 
 选（抢）题，涉及多个方面，如web技术、端口扫描等。
 
-本人小组课设已开源：https://github.com/Tuning-Luna/react-message-board
+本人小组课设已开源：<https://github.com/Tuning-Luna/react-message-board>
 
 ## 考试
 

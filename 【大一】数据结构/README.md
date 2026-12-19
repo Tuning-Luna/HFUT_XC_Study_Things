@@ -11,6 +11,6 @@
 
 下面是可以参考的项目：
 
-- 自己实现的deque容器：https://github.com/Tuning-Luna/my-deque
-- 自己实现stack（栈）： https://github.com/Tuning-Luna/my-stack
-- 自己实现list（链表）：https://github.com/Tuning-Luna/my-list
+- 自己实现的deque容器：<https://github.com/Tuning-Luna/my-deque>
+- 自己实现stack（栈）： <https://github.com/Tuning-Luna/my-stack>
+- 自己实现list（链表）：<https://github.com/Tuning-Luna/my-list>

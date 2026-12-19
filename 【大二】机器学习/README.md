@@ -6,4 +6,4 @@
 
 ## 课设
 
-已开源：https://github.com/Tuning-Luna/movie-recommender
+已开源：<https://github.com/Tuning-Luna/movie-recommender>
