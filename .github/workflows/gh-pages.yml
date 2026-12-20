@@ -3,14 +3,26 @@ name: Update gh-pages
 on:
   push:
     branches: [ main ]
+    # 与站点内容无关的改动无需触发重建与部署
+    paths-ignore:
+      - 'README.md'
+      - 'LICENSE-ORIGINAL'
+      - '.gitignore'
+      - '.vscode/**'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# 同一分支只保留最新一次部署，新的 push 会取消进行中的旧构建
+concurrency:
+  group: gh-pages-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         # with:
