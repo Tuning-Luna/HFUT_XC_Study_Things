@@ -1,0 +1,19 @@
+<p class="home-stats">共 <strong>{{ total_courses }}</strong> 门课程 · <strong>{{ total_files }}</strong> 个文件 · 约 <strong>{{ total_size | human_size }}</strong>，点击课程卡片即可进入对应课程页面。</p>
+
+{% for group in groups %}
+### {{ group.name }}
+
+<div class="grid cards" markdown>
+
+{% for course in group.courses %}
+-   **[{{ course.title }}]({{ course.filename }})**
+
+    ---
+
+    {{ course.file_count }} 个文件 · {{ course.total_size | human_size }}
+
+{% endfor %}
+
+</div>
+
+{% endfor %}

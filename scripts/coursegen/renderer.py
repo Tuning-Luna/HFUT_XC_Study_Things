@@ -6,6 +6,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
+from .nav import group_courses
 from .scanner import Course
 
 _TEMPLATE_DIR = Path(__file__).resolve().parent.parent / "templates"
@@ -82,3 +83,30 @@ def render_course_page(course: Course) -> str:
         sections.append(readme)
     sections.append(template.render(course=course).strip())
     return "\n\n".join(sections) + "\n"
+
+
+def render_home_overview(courses: list[Course]) -> str:
+    """生成首页的课程总览区块：整体统计 + 按学年分组的课程卡片。"""
+    by_name = {course.name: course for course in courses}
+    groups = [
+        {
+            "name": group_name,
+            "courses": [
+                {
+                    "title": title,
+                    "filename": f"{name}.md",
+                    "file_count": by_name[name].file_count,
+                    "total_size": by_name[name].total_size,
+                }
+                for title, name in entries
+            ],
+        }
+        for group_name, entries in group_courses([course.name for course in courses])
+    ]
+    template = _env.get_template("home_overview.html.j2")
+    return template.render(
+        groups=groups,
+        total_courses=len(courses),
+        total_files=sum(course.file_count for course in courses),
+        total_size=sum(course.total_size for course in courses),
+    ).strip()

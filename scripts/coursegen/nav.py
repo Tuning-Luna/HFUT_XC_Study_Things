@@ -25,7 +25,7 @@ _PREFERRED_INDEX = {title: index for index, title in enumerate(PREFERRED_TITLES)
 _COURSE_RE = re.compile(r"^【([^】]+)】(.*)$")
 
 
-def _parse_course(name: str) -> tuple[str, str]:
+def parse_course(name: str) -> tuple[str, str]:
     """把「【大一】高等数学」拆成（分组, 展示名），不匹配时归入「其他」。"""
     match = _COURSE_RE.match(name)
     if match and match.group(2):
@@ -33,17 +33,17 @@ def _parse_course(name: str) -> tuple[str, str]:
     return "其他", name
 
 
-def build_nav(courses: list[str]) -> list:
-    """由课程目录名列表生成 MkDocs nav 结构。"""
+def group_courses(courses: list[str]) -> list[tuple[str, list[tuple[str, str]]]]:
+    """按分组与偏好顺序整理课程，返回 [(分组名, [(展示名, 目录名), ...]), ...]。"""
     groups: dict[str, list[tuple[str, str]]] = {}
     for name in courses:
-        group, title = _parse_course(name)
+        group, title = parse_course(name)
         groups.setdefault(group, []).append((title, name))
 
     ordered_groups = [group for group in GROUP_ORDER if group in groups]
     ordered_groups += sorted((group for group in groups if group not in GROUP_ORDER), key=natural_key)
 
-    nav: list = [{"首页": "index.md"}, {"资料总览": "catalog.md"}]
+    result: list[tuple[str, list[tuple[str, str]]]] = []
     for group in ordered_groups:
         entries = sorted(
             groups[group],
@@ -52,5 +52,13 @@ def build_nav(courses: list[str]) -> list:
                 natural_key(item[0]),
             ),
         )
+        result.append((group, entries))
+    return result
+
+
+def build_nav(courses: list[str]) -> list:
+    """由课程目录名列表生成 MkDocs nav 结构。"""
+    nav: list = [{"首页": "index.md"}, {"资料总览": "catalog.md"}]
+    for group, entries in group_courses(courses):
         nav.append({group: [{title: f"{name}.md"} for title, name in entries]})
     return nav
