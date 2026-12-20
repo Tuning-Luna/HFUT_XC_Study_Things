@@ -18,6 +18,9 @@ def main() -> None:
         return
 
     DOCS_DIR.mkdir(exist_ok=True)
+    # 清理上一次构建遗留的生成页面，避免已删除课程留下孤立文档
+    for old_page in DOCS_DIR.glob("*.md"):
+        old_page.unlink()
     print(f"发现 {len(courses)} 个课程目录，开始生成文档...")
     for name in courses:
         course = scan_course(ROOT / name, ROOT)
