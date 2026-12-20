@@ -43,7 +43,7 @@ def build_nav(courses: list[str]) -> list:
     ordered_groups = [group for group in GROUP_ORDER if group in groups]
     ordered_groups += sorted((group for group in groups if group not in GROUP_ORDER), key=natural_key)
 
-    nav: list = [{"首页": "index.md"}]
+    nav: list = [{"首页": "index.md"}, {"资料总览": "catalog.md"}]
     for group in ordered_groups:
         entries = sorted(
             groups[group],

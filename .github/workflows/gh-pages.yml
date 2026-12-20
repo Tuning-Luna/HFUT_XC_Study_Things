@@ -45,6 +45,7 @@ jobs:
           mkdir -p docs/assets
           python gen-md.py
           cp assets/home.md ./docs/index.md
+          cp assets/详细资料目录.md ./docs/catalog.md
           cp assets/hfut.png ./docs/assets/
           cp -r assets/stylesheets assets/javascripts ./docs/assets/
 
