@@ -13,7 +13,7 @@ RAW_URL_PREFIX = "https://github.com/Tuning-Luna/HFUT_XC_Study_Things/raw/main"
 README_NAMES = {"README.md", "readme.md", "index.md", "README.MD"}
 
 # 非课程内容的目录（隐藏目录统一由 is_included_dir 排除）
-EXCLUDE_DIRS = {"docs", "site", "assets", "scripts", "test-gh-pages"}
+EXCLUDE_DIRS = {"docs", "site", "assets", "scripts"}
 
 _NATURAL_SPLIT = re.compile(r"(\d+)")
 
