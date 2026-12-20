@@ -20,11 +20,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
 
       - name: Install dependencies
         run: |
           python -m pip install -U pip
-          pip install mkdocs mkdocs-material jinja2
+          pip install -r requirements.txt
 
       - name: Generate docs
         run: |
@@ -46,7 +48,7 @@ jobs:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_COMMITTER_NAME: github-actions[bot]
         run: |
-          mkdocs gh-deploy --force --clean --remote-name origin --remote-branch gh-pages
+          mkdocs gh-deploy --strict --force --clean --remote-name origin --remote-branch gh-pages
 
       #  清理中间产物
       - name: Cleanup (CI workspace only)
