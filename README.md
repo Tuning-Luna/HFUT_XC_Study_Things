@@ -11,13 +11,9 @@
   <a href="https://github.com/Tuning-Luna/HFUT_XC_Study_Things"><img src="https://img.shields.io/github/repo-size/Tuning-Luna/HFUT_XC_Study_Things?style=flat-square" alt="Repo size"></a>
   <a href="https://tuning-luna.github.io/HFUT_XC_Study_Things"><img src="https://img.shields.io/badge/%F0%9F%94%97%20%E5%9C%A8%E7%BA%BF%E6%B5%8F%E8%A7%88-GitHub%20Pages-blue?style=flat-square" alt="在线浏览"></a>
 </p>
-
 <p align="center">
   📚 实验 / 课设 / 作业 / 真题 / PPT / 笔记 / 项目代码<br>
-  🗂 大一 → 大四 &nbsp;|&nbsp; 🧑‍💻 持续更新中
 </p>
-
-
 > [!IMPORTANT]
 > **本仓库内容仅供学习与技术交流参考，不作任何保证或承诺。作者已尽力确保准确完整，但不对错误、遗漏或适用性承担责任。请勿直接照抄，使用者应自行评估并承担相关风险**。
 
@@ -114,6 +110,17 @@
 
 </details>
 
+## 大四
+
+<details>
+<summary>点击展开</summary>
+
+|   课程名称   |           包含内容           |
+| :----------: | :--------------------------: |
+| 现代企业管理 | PPT / 作业 / 真题 / 复习资料 / 笔记 |
+
+</details>
+
 ## 独立课程项目
 
 由于部分课程设计和实践项目规模较大，因此独立创建仓库进行维护。
@@ -139,7 +146,7 @@
 >
 > 如果本仓库对你有用，请点个 **Star** ⭐ 支持一下！
 
-<a  href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&duration=10000&pause=1000&width=435&lines=%E6%9C%AA%E5%AE%8C%E5%BE%85%E7%BB%AD......" alt="Typing SVG" /></a>
+
 
 # 使用方式
 
@@ -198,5 +205,8 @@ git clone --depth=1 https://github.com/Tuning-Luna/HFUT_XC_Study_Things.git
 
 如果你对本仓库的学习资料有疑问，欢迎通过 [Issue](https://github.com/Tuning-Luna/HFUT_XC_Study_Things/issues/new) 联系我，看到后就会尽快回复。
 
+<!--
+
 如果你想整理**自己专业的课程资料仓库**，但不知如何下手（仓库结构、资料整理、README 编写、GitHub 使用等），也欢迎在 GitHub 上联系我，很乐意提供帮助 ❤️
 
+-->

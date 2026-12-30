@@ -19,6 +19,7 @@ PREFERRED_TITLES = (
     "人工智能经济学", "计算机体系结构", "网络与信息安全技术", "人工智能原理", "数字媒体技术",
     "计算机图形学", "软件测试", "软件工程", "硬件综合设计", "操作系统", "计算机网络",
     "计算机应用项目实训课", "数据库系统",
+    "现代企业管理",
 )
 
 _PREFERRED_INDEX = {title: index for index, title in enumerate(PREFERRED_TITLES)}
