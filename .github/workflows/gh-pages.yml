@@ -6,6 +6,7 @@ on:
     # 与站点内容无关的改动无需触发重建与部署
     paths-ignore:
       - 'README.md'
+      - 'CONTRIBUTING.md'
       - 'LICENSE-ORIGINAL'
       - '.gitignore'
       - '.vscode/**'

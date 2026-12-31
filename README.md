@@ -19,7 +19,7 @@
 > **本仓库内容仅供学习与技术交流参考，不作任何保证或承诺。作者已尽力确保准确完整，但不对错误、遗漏或适用性承担责任。请勿直接照抄，使用者应自行评估并承担相关风险**。
 
 <p align="center">
-  <a href="#资料目录">资料目录</a> · <a href="#使用方式">使用方式</a> · <a href="#许可与免责">许可与免责</a> · <a href="#支持与帮助">支持与帮助</a>
+  <a href="#资料目录">资料目录</a> · <a href="#使用方式">使用方式</a> · <a href="#许可与免责">许可与免责</a> · <a href="#支持与帮助">支持与帮助</a> · <a href="#贡献指南">贡献指南</a>
 </p>
 
 
@@ -211,3 +211,7 @@ git clone --depth=1 https://github.com/Tuning-Luna/HFUT_XC_Study_Things.git
 如果你想整理**自己专业的课程资料仓库**，但不知如何下手（仓库结构、资料整理、README 编写、GitHub 使用等），也欢迎在 GitHub 上联系我，很乐意提供帮助 ❤️
 
 -->
+
+# 贡献指南
+
+欢迎通过 Issue 或 Pull Request 参与维护，目录规范、版权与隐私要求及提交流程详见 [CONTRIBUTING.md](CONTRIBUTING.md)。
