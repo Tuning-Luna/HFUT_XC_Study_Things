@@ -1,0 +1,275 @@
+/* 课程文件浏览器组件：颜色全部取自 Material 主题变量，自动适配明暗主题 */
+.md-typeset .cf {
+  --cf-border: var(--md-default-fg-color--lightest);
+  --cf-radius: 0.35rem;
+  margin: 0.8rem 0 1.6rem;
+  font-size: 0.76rem;
+}
+
+.md-typeset .cf [hidden] {
+  display: none !important;
+}
+
+/* 工具栏：统计信息一行，筛选与折叠控件一行 */
+.cf-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.cf-stats {
+  color: var(--md-default-fg-color--light);
+}
+
+.cf-stats strong {
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.cf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cf-search {
+  flex: 1 1 10rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.md-typeset .cf-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.34rem 0.6rem;
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  appearance: none;
+}
+
+.md-typeset .cf-search-input::placeholder {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .cf-search-input:focus {
+  border-color: var(--md-accent-fg-color);
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 1px;
+}
+
+.md-typeset .cf-btn {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color--light);
+  font: inherit;
+  font-size: 0.66rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.md-typeset .cf-btn:hover {
+  color: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+}
+
+.cf-result {
+  margin: 0 0 0.6rem;
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* 文件夹卡片 */
+.cf-folder {
+  margin: 0.55rem 0;
+  border: 1px solid var(--cf-border);
+  border-radius: var(--cf-radius);
+  background: var(--md-default-bg-color);
+  overflow: hidden;
+}
+
+.cf-folder > summary,
+.cf-subfolder > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.cf-folder > summary::-webkit-details-marker,
+.cf-subfolder > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cf-folder > summary::before,
+.cf-subfolder > summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border-left: 0.28rem solid currentColor;
+  border-top: 0.22rem solid transparent;
+  border-bottom: 0.22rem solid transparent;
+  opacity: 0.55;
+  transition: transform 0.15s ease;
+}
+
+.cf-folder[open] > summary::before,
+.cf-subfolder[open] > summary::before {
+  transform: rotate(90deg);
+}
+
+.cf-folder > summary {
+  padding: 0.55rem 0.7rem;
+  background: var(--md-code-bg-color);
+  font-weight: 600;
+}
+
+.cf-folder > summary:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.cf-folder-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cf-folder-meta {
+  flex: none;
+  font-size: 0.62rem;
+  font-weight: 400;
+  color: var(--md-default-fg-color--light);
+}
+
+.cf-folder-body {
+  padding: 0.55rem;
+}
+
+/* 嵌套子文件夹（默认折叠，搜索时自动展开） */
+.cf-subfolder {
+  margin: 0.4rem 0;
+}
+
+.cf-subfolder > summary {
+  padding: 0.3rem 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+}
+
+.cf-subfolder > summary:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.cf-subfolder-body {
+  margin-left: 0.25rem;
+  padding: 0.1rem 0 0.2rem 0.7rem;
+  border-left: 2px solid var(--cf-border);
+}
+
+/* 文件网格 */
+.cf-files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.4rem;
+  margin: 0.3rem 0;
+}
+
+.cf-files:first-child {
+  margin-top: 0;
+}
+
+.md-typeset a.cf-file {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--cf-border);
+  border-radius: calc(var(--cf-radius) - 0.1rem);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.md-typeset a.cf-file:hover {
+  border-color: var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+  box-shadow: 0 0.1rem 0.3rem var(--md-default-fg-color--lightest);
+}
+
+.cf-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 1.15rem;
+  padding: 0 0.18rem;
+  border-radius: 0.2rem;
+  background: #607d8b;
+  color: #fff;
+  font-size: 0.52rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.cf-badge--pdf { background: #c0392b; }
+.cf-badge--ppt { background: #d35400; }
+.cf-badge--doc { background: #2f6fb3; }
+.cf-badge--xls { background: #1e8449; }
+.cf-badge--zip { background: #7d3c98; }
+.cf-badge--code { background: #546e7a; }
+.cf-badge--img { background: #00838f; }
+.cf-badge--audio { background: #ad1457; }
+.cf-badge--video { background: #6a1b9a; }
+.cf-badge--exe { background: #5d4037; }
+.cf-badge--txt { background: #455a64; }
+
+.cf-file-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset a.cf-file:hover .cf-file-name {
+  color: var(--md-accent-fg-color);
+}
+
+.cf-file-size {
+  flex: none;
+  font-size: 0.58rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .cf-files {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf *,
+  .cf *::before {
+    transition: none !important;
+  }
+}
